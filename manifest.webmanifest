@@ -1,0 +1,9 @@
+{
+  "name": "NOVA Privacy Web",
+  "short_name": "NOVA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "description": "Tableau de bord local NOVA pour ChromeOS"
+}

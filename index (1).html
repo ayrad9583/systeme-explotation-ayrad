@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>NOVA — Privacy Web</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101e31;--line:#203653;--cyan:#55d9e8;--muted:#9db0c7;--white:#eef7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#153d57 0,transparent 55%),var(--bg);color:var(--white);font:16px system-ui, sans-serif}
+main{max-width:760px;margin:auto;padding:28px 18px 50px}.brand{display:flex;align-items:center;gap:14px;margin:18px 0 28px}.logo{width:54px;height:54px;border:1px solid #36758a;border-radius:16px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:27px;box-shadow:0 0 28px #36bcd533}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:700}.brand h1{font-size:25px;margin:2px 0}.sub{color:var(--muted);font-size:14px}.panel{background:#101e31ed;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 36px #0003}.panel h2{font-size:18px;margin:0 0 10px}.search{display:flex;gap:9px;margin-top:14px}.search input{min-width:0;flex:1;background:#071321;border:1px solid #31506e;border-radius:12px;padding:14px;color:white;font-size:16px}.btn{border:0;border-radius:12px;padding:13px 17px;background:var(--cyan);color:#06202a;font-weight:750;cursor:pointer}.btn.secondary{background:#1b3149;color:var(--white);border:1px solid #34516e}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row p{margin:3px 0 0;color:var(--muted);font-size:13px}.switch{width:46px;height:26px;accent-color:var(--cyan)}a{color:var(--cyan)}.notice{border-left:3px solid #e4b65c;padding:10px 13px;background:#332a1838;color:#f3dcae;border-radius:7px;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="logo">N</div><div><div class="eyebrow">NOVA PROJECT</div><h1>NOVA Privacy Web</h1><div class="sub">Édition ChromeOS · interface locale</div></div></header>
+<section class="panel">
+<h2>Recherche privée</h2><div class="sub">Ouvre une recherche dans le moteur de ton choix. Le mode privé doit être activé séparément dans le navigateur.</div>
+<form class="search" id="searchForm"><input id="query" aria-label="Recherche" placeholder="Que veux-tu rechercher ?" autocomplete="off"><button class="btn">Rechercher</button></form>
+<div class="actions"><button class="btn secondary" id="duck">DuckDuckGo</button><button class="btn secondary" id="brave">Brave Search</button></div>
+</section>
+<section class="panel"><h2>Préférences NOVA</h2>
+<div class="row"><div><strong>Interface sombre</strong><p>Apparence de NOVA sur cet appareil.</p></div><input class="switch" type="checkbox" checked disabled aria-label="Interface sombre activée"></div>
+<div class="row"><div><strong>Ne pas mémoriser la recherche</strong><p>NOVA ne conserve pas l'historique des recherches dans cette page.</p></div><input class="switch" type="checkbox" checked disabled aria-label="Historique non conservé"></div>
+<div class="row"><div><strong>Effacer les données locales</strong><p>Supprime les préférences enregistrées par cette application.</p></div><button class="btn secondary" id="clear">Effacer</button></div>
+</section>
+<section class="panel"><h2>État de protection</h2>
+<p class="notice">Important : cette édition web est un tableau de bord. Une page web ne peut pas filtrer toutes les requêtes des autres sites, imposer un DNS sécurisé au Chromebook, ni fournir une protection anti-traçage globale.</p>
+<p class="small">Pour une protection réelle, utilise les paramètres de confidentialité et de sécurité de ChromeOS/Chrome et les extensions autorisées par l'administrateur. Un VPN ou Tor n'est pas fourni par cette application.</p>
+<div class="actions"><a href="https://support.google.com/chromebook/answer/114662" target="_blank" rel="noopener">Aide sécurité Chromebook ↗</a><a href="chrome://settings/security">Paramètres de sécurité Chrome ↗</a></div>
+</section>
+<footer>NOVA Privacy Web · Aucun compte · Aucun suivi ajouté par cette application</footer>
+</main>
+<script>
+const go = (base) => { const q=document.getElementById('query').value.trim(); if(!q)return; location.href=base+encodeURIComponent(q); };
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();go('https://duckduckgo.com/?q=')});
+document.getElementById('duck').onclick=()=>go('https://duckduckgo.com/?q=');
+document.getElementById('brave').onclick=()=>go('https://search.brave.com/search?q=');
+document.getElementById('clear').onclick=()=>{localStorage.clear();alert('Données locales NOVA effacées.');};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
